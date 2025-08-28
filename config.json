@@ -1,0 +1,31 @@
+{
+  "paths": {
+    "llvm_bin": "/home/rez/workbench/llvm-project/build-aarch64/bin",
+    "gcc_bin": "/home/rez/workbench/arm-gnu-toolchain-14.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc-14.2.1"
+  },
+  "input_paths": [
+    "/home/rez/workbench/llvm-project/llvm/test/Transforms",
+    "/home/rez/workbench/llvm-project/llvm/test/CodeGen/AArch64"
+  ],
+  "output_dir": "comparison_results",
+  "compile_flags": {
+    "gcc": [
+      "-march=armv8.6-a+sve",
+      "-O3",
+      "-fomit-frame-pointer",
+      "-S"
+    ],
+    "clang": [
+      "-march=armv8.6-a+sve",
+      "-O3",
+      "-fomit-frame-pointer",
+      "-S"
+    ]
+  },
+  "opt_flags": [
+    "-O3",
+    "-print-after-all",
+    "-disable-output"
+  ],
+  "timeout": 5
+}
